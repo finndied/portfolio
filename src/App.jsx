@@ -2,16 +2,20 @@ import React, { useState, useEffect, useRef } from 'react';
 import './App.scss';
 import CaseBlock from './assets/CaseBlock';
 import CaseBlockCandy from './assets/CaseBlockCandy';
+import CaseDetail from './assets/CaseDetail';
+import label1 from './assets/makets/photo_1_2026-11-16_19-57-46.jpg';
+import label2 from './assets/makets/photo_2_2026-11-16_19-57-46.jpg';
+import label3 from './assets/makets/photo_3_2026-11-16_19-57-46.jpg';
+import label4 from './assets/makets/photo_4_2026-11-16_19-57-46.jpg';
+import label5 from './assets/makets/photo_5_2026-11-16_19-57-46.jpg';
+import label6 from './assets/makets/photo_6_2026-11-16_19-57-46.jpg';
+import label7 from './assets/makets/photo_7_2026-11-16_19-57-46.jpg';
+import label8 from './assets/makets/photo_8_2026-11-16_19-57-46.jpg';
+import label9 from './assets/makets/photo_9_2026-11-16_19-57-46.jpg';
 
 // Импорт изображений шапки и меню
 import headerImage from './assets/header-bg.webp';
 import aboutBg from './assets/about-bg.png';
-import oneImg from './assets/one.png';
-import twoImg from './assets/two.png';
-import threeImg from './assets/three.png';
-import fourImg from './assets/four.png';
-import allBg from './assets/all.png';
-import docIcon from './assets/doc.png';
 import imgAuraCover from './assets/creative/aura-cover.png';
 import decor1Left from './assets/decor1-left.png';
 import decor1Right from './assets/decor1-right.png';
@@ -23,9 +27,6 @@ import decor4Left from './assets/decor4-left.png';
 import decor4Right from './assets/decor4-right.png';
 
 // Импорт PDF документов
-import pdfHelp from './assets/docs/Help.pdf';
-import pdfCategoryC from './assets/docs/category_c.pdf';
-import pdfCategoryD from './assets/docs/category_d.pdf';
 import pdfAura from './assets/creative/pdfAura.pdf';
 
 // Импорт картинок для портфолио векторной графики
@@ -39,10 +40,6 @@ import img03_10_10 from './assets/vector/03_10_10.png';
 import img03_10_19 from './assets/vector/03_10_19.png';
 import img03_10_20 from './assets/vector/03_10_20.png';
 
-import video01 from './assets/video/video01.mp4';
-import video02 from './assets/video/video02.mp4';
-import video03 from './assets/video/video03.mp4';
-import video04 from './assets/video/video04.mp4';
 
 import imgCarousel from './assets/creative/Карусель ОБЩЕЕ.png';
 import imgInfographics from './assets/creative/Карточка маркетплейс.png';
@@ -54,6 +51,32 @@ import imgStories from './assets/creative/Сторис.png';
 import imgMoon from './assets/creative/Главный пост.png';
 
 // --- КОМПОНЕНТ КАРТИНКИ С ЗУМОМ ПО КЛИКУ ---
+const labelWorks = [
+  { img: label1, title: '«Триаль» — пиво «Фирменное»' },
+  { img: label2, title: '«Триаль» — пиво «Гаусс»' },
+  { img: label3, title: '«Мельница» — хлеб «Деревенский»' },
+  { img: label4, title: '«Мельница» — булочка с повидлом' },
+  { img: label5, title: '«Крекеры» — хлебцы с луком' },
+  { img: label6, title: 'Van Classen — сливочное масло' },
+  { img: label7, title: 'Biotime — крем для кожи вокруг глаз' },
+  { img: label8, title: 'Van Classen — сметана 25%' },
+  { img: label9, title: 'Unipector — увлажняющий крем' },
+];
+
+const labelSections = [
+  {
+    id: 'labels-cover',
+    title: 'Этикетки для печати',
+    description: 'Рабочие макеты из типографии для продуктов, напитков и косметики',
+  },
+  {
+    id: 'label-gallery',
+    title: 'Печатные макеты',
+    layout: 'grid-3',
+    media: labelWorks.map(({ img, title }) => ({ src: img, alt: title, caption: title })),
+  },
+];
+
 const ZoomableImage = ({ src, alt, zoomScale = 3 }) => {
   const [isZoomed, setIsZoomed] = useState(false);
   const [transformOrigin, setTransformOrigin] = useState('50% 50%');
@@ -133,31 +156,24 @@ const ZoomableImage = ({ src, alt, zoomScale = 3 }) => {
   );
 };
 
-// --- КОМПОНЕНТ ПЛЕЕРА ---
-export const Player = ({ defaultImage = oneImg, scrollToSection }) => {
-  const [currentImg, setCurrentImg] = useState(defaultImage);
-  useEffect(() => { setCurrentImg(defaultImage); }, [defaultImage]);
-
+function CaseDecor({ left, right }) {
   return (
-    <div className="player-container">
-      <img src={currentImg} className="player-img" alt="Player Menu" />
-      <div className="player-click-zone zone-1" onMouseEnter={() => setCurrentImg(oneImg)} onClick={() => scrollToSection && scrollToSection('creative-section')} title="Рекламные креативы" />
-      <div className="player-click-zone zone-2" onMouseEnter={() => setCurrentImg(twoImg)} onClick={() => scrollToSection && scrollToSection('video-section')} title="Видеомонтаж" />
-      <div className="player-click-zone zone-3" onMouseEnter={() => setCurrentImg(threeImg)} onClick={() => scrollToSection && scrollToSection('vector-section')} title="Векторная графика" />
-      <div className="player-click-zone zone-4" onMouseEnter={() => setCurrentImg(fourImg)} onClick={() => scrollToSection && scrollToSection('copywrite-section')} title="Копирайтинг" />
-    </div>
+    <>
+      <img src={left} className="case-decor case-decor-left" alt="" loading="lazy" />
+      <img src={right} className="case-decor case-decor-right" alt="" loading="lazy" />
+    </>
   );
-};
+}
 
 // --- ГЛАВНЫЙ КОМПОНЕНТ ПРИЛОЖЕНИЯ ---
 function App() {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [selectedImageIndex, setSelectedImageIndex] = useState(null);
   const [selectedCreativeIndex, setSelectedCreativeIndex] = useState(null);
-  const [selectedVideoIndex, setSelectedVideoIndex] = useState(null);
+  const [selectedLabelIndex, setSelectedLabelIndex] = useState(null);
+  const [isLabelCaseOpen, setIsLabelCaseOpen] = useState(false);
   const [selectedPdf, setSelectedPdf] = useState(null);
-  const [activeSectionIndex, setActiveSectionIndex] = useState(0);
-  const [scrollY, setScrollY] = useState(0);
+  const [activeSectionId, setActiveSectionId] = useState('hero-section');
 
   const containerRef = useRef(null);
   const currentSectionRef = useRef(0);
@@ -165,9 +181,7 @@ function App() {
 
   const portfolioNavItems = [
     { id: 'creative-section', num: 1, title: 'Рекламные креативы' },
-    { id: 'video-section', num: 2, title: 'Видеомонтаж' },
-    { id: 'vector-section', num: 3, title: 'Векторная графика' },
-    { id: 'copywrite-section', num: 4, title: 'Копирайтинг' },
+    { id: 'vector-section', num: 2, title: 'Векторная графика' },
   ];
 
   const creativeWorks = [
@@ -182,13 +196,6 @@ function App() {
     { id: 9, img: imgPlanner2, title: 'Полиграфия для Авиасейлс' },
   ];
 
-  const videoWorks = [
-    { id: 4, file: video04, title: 'Промо-ролик для Siberian Wellness' },
-    { id: 3, file: video03, title: 'Видео для авиакомпании S7' },
-    { id: 1, file: video01, title: 'Устройство электросамоката' },
-    { id: 2, file: video02, title: 'Видео для автоюриста' },
-  ];
-
   const vectorWorks = [
     { id: 1, img: img01_01_02, title: 'Векторная иллюстрация 01' },
     { id: 2, img: img01_01_07, title: 'Векторная иллюстрация 02' },
@@ -201,40 +208,32 @@ function App() {
     { id: 9, img: img03_10_20, title: 'Векторная иллюстрация 09' },
   ];
 
-  const copywritingWorks = [
-    { id: 1, file: pdfHelp, title: 'Руководство Help.pdf' },
-    { id: 2, file: pdfCategoryC, title: 'Руководство пользователя — Категория C' },
-    { id: 3, file: pdfCategoryD, title: 'Руководство пользователя — Категория D' },
-  ];
-
-  const showPrevVideo = (e) => { if (e) e.stopPropagation(); setSelectedVideoIndex((p) => (p === 0 ? videoWorks.length - 1 : p - 1)); };
-  const showNextVideo = (e) => { if (e) e.stopPropagation(); setSelectedVideoIndex((p) => (p === videoWorks.length - 1 ? 0 : p + 1)); };
   const showPrevCreative = (e) => { if (e) e.stopPropagation(); setSelectedCreativeIndex((p) => (p === 0 ? creativeWorks.length - 1 : p - 1)); };
   const showNextCreative = (e) => { if (e) e.stopPropagation(); setSelectedCreativeIndex((p) => (p === creativeWorks.length - 1 ? 0 : p + 1)); };
   const showPrevImage = (e) => { if (e) e.stopPropagation(); setSelectedImageIndex((p) => (p === 0 ? vectorWorks.length - 1 : p - 1)); };
   const showNextImage = (e) => { if (e) e.stopPropagation(); setSelectedImageIndex((p) => (p === vectorWorks.length - 1 ? 0 : p + 1)); };
 
-  useEffect(() => {
-    const handleScroll = () => setScrollY(window.scrollY);
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+  const stepLabel = (direction) => {
+    setSelectedLabelIndex((index) => (
+      index === null ? null : (index + direction + labelWorks.length) % labelWorks.length
+    ));
+  };
 
   useEffect(() => {
     const handleKeyDown = (e) => {
       if (e.key === 'Escape') {
         setSelectedCreativeIndex(null);
-        setSelectedVideoIndex(null);
         setSelectedImageIndex(null);
         setSelectedPdf(null);
+        setSelectedLabelIndex(null);
+      }
+      if (selectedLabelIndex !== null) {
+        if (e.key === 'ArrowLeft') stepLabel(-1);
+        if (e.key === 'ArrowRight') stepLabel(1);
       }
       if (selectedCreativeIndex !== null) {
         if (e.key === 'ArrowLeft') showPrevCreative();
         if (e.key === 'ArrowRight') showNextCreative();
-      }
-      if (selectedVideoIndex !== null) {
-        if (e.key === 'ArrowLeft') showPrevVideo();
-        if (e.key === 'ArrowRight') showNextVideo();
       }
       if (selectedImageIndex !== null) {
         if (e.key === 'ArrowLeft') showPrevImage();
@@ -243,7 +242,7 @@ function App() {
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [selectedCreativeIndex, selectedVideoIndex, selectedImageIndex]);
+  }, [selectedCreativeIndex, selectedImageIndex, selectedLabelIndex]);
 
   // Отслеживание текущей секции
   useEffect(() => {
@@ -254,7 +253,7 @@ function App() {
         const visibleEntry = entries.find((e) => e.isIntersecting);
         if (visibleEntry) {
           const index = Array.from(sections).indexOf(visibleEntry.target);
-          if (index !== -1) { currentSectionRef.current = index; setActiveSectionIndex(index); }
+          if (index !== -1) { currentSectionRef.current = index; setActiveSectionId(visibleEntry.target.id); }
         }
       },
       { threshold: 0.6 }
@@ -269,6 +268,7 @@ function App() {
     const sections = document.querySelectorAll('.snap-section');
 
     const handleWheel = (e) => {
+      if (document.body.classList.contains('case-open')) return;
       e.preventDefault();
       if (isScrolling) return;
       if (e.deltaY > 0) { if (currentSectionRef.current < sections.length - 1) currentSectionRef.current++; }
@@ -290,29 +290,14 @@ function App() {
     if (index !== -1) {
       isManualScrollingRef.current = true;
       currentSectionRef.current = index;
-      setActiveSectionIndex(index);
+      setActiveSectionId(id);
       element.scrollIntoView({ behavior: 'smooth' });
       setTimeout(() => { isManualScrollingRef.current = false; }, 850);
     }
   };
 
-  const getActiveBubble = () => {
-    if (activeSectionIndex >= 10) return 4;
-    if (activeSectionIndex >= 8) return 3;
-    if (activeSectionIndex >= 6) return 2;
-    if (activeSectionIndex >= 2) return 1;
-    return 0;
-  };
-
-  const getParallaxOffset = (sectionId, speed = 0.3) => {
-    const section = document.getElementById(sectionId);
-    if (!section) return 0;
-    const rect = section.getBoundingClientRect();
-    return (window.innerHeight / 2 - (rect.top + rect.height / 2)) * speed;
-  };
-
-  const activeBubbleNum = getActiveBubble();
-  const showSidebar = activeSectionIndex >= 2;
+  const activeBubbleNum = activeSectionId === 'vector-section' ? 2 : 1;
+  const showSidebar = activeSectionId !== 'hero-section' && activeSectionId !== 'about-section';
 
   return (
     <div className="snap-container" ref={containerRef}>
@@ -335,7 +320,7 @@ function App() {
       <section className="snap-section hero-section" id="hero-section">
         <header className="header-nav-aero">
           <button className="aero-glass-btn" onClick={() => scrollToSection('about-section')}>ОБО МНЕ</button>
-          <button className="aero-glass-btn" onClick={() => scrollToSection('menu-creative-section')}>РАБОТЫ</button>
+          <button className="aero-glass-btn" onClick={() => scrollToSection('creative-section')}>РАБОТЫ</button>
           <button className="aero-glass-btn" onClick={() => setIsModalOpen(true)}>СВЯЗАТЬСЯ</button>
         </header>
         <img src={headerImage} alt="Portfolio Hero" className="hero-background-img" />
@@ -349,35 +334,25 @@ function App() {
           <div className="about-card-modern">
             <h1 className="about-title">Обо мне</h1>
             <div className="about-row">
-              <p className="about-text">Привет! Меня зовут Илья, мне 23 года. Обладаю сильным техническим бэкграундом и опытом создания контента.</p>
+              <p className="about-text">Меня зовут Илья. Я графический дизайнер из Новосибирска. Работаю с полиграфией и создаю графику для цифровых проектов.</p>
             </div>
             <div className="about-divider" />
             <div className="about-row column">
-              <span className="about-tag">[ ЧТО Я УМЕЮ ]</span>
-              <p className="about-text">Я умею самостоятельно закрывать весь цикл производства: от структурирования сложных текстов до полной отрисовки графики (Photoshop, Illustrator) и создания видеоконтента (After Effects, CapCut и др.).</p>
+              <span className="about-tag">[ ТЕКУЩАЯ РАБОТА ]</span>
+              <p className="about-text">Работаю в типографии. В CorelDRAW верстаю и адаптирую этикетки для продуктов, напитков и косметики. Готовлю макеты к флексопечати с учётом размеров, контура высечки и требований к цвету.</p>
             </div>
             <div className="about-divider" />
             <div className="about-row column">
               <span className="about-tag">[ ОПЫТ И НАВЫКИ ]</span>
               <div className="about-text">
-                <p>Имею реальный опыт работы в продуктовых ИТ-командах:</p>
+                <p>В Forward Development работал контент-менеджером учебного портала.</p>
                 <div className="about-grid-list">
                   <div className="about-col">
-                    <div className="about-col-title">ДИЗАЙН И ВИДЕО</div>
+                    <div className="about-col-title">ДИЗАЙН И ИЛЛЮСТРАЦИИ</div>
                     <ul className="about-list">
                       <li>Дизайн и графика для 12 мини-игр АПК «Forward. Дорога без опасности».</li>
                       <li>Авторская графика (Photoshop / Illustrator) для «Интерактивной автошколы».</li>
-                      <li>Видеомонтаж и 2D-анимация в Adobe After Effects.</li>
                       <li>Иллюстративный материал для учебных конспектов.</li>
-                    </ul>
-                  </div>
-                  <div className="about-col">
-                    <div className="about-col-title">ТЕКСТЫ И ВЕРСТКА</div>
-                    <ul className="about-list">
-                      <li>200 000+ слов конспектов ОБЗР (8–11 классы) для портала «Форвард».</li>
-                      <li>Составление техдокументации (автосимулятор City Car Driving и др.).</li>
-                      <li>HTML-верстка контента для интеграции в продукты.</li>
-                      <li>Управление публикациями и контроль версий через GitLab.</li>
                     </ul>
                   </div>
                 </div>
@@ -385,24 +360,9 @@ function App() {
               </div>
             </div>
             <div className="about-divider" />
-            <div className="about-tools">ADOBE PHOTOSHOP - ADOBE ILLUSTRATOR - AFTER EFFECTS - FIGMA - HTML - GITLAB - AI</div>
+            <div className="about-tools">CORELDRAW - ADOBE PHOTOSHOP - ADOBE ILLUSTRATOR - AFTER EFFECTS - FIGMA</div>
           </div>
         </div>
-        <div className="scroll-next-arrow hero-scroll-arrow" onClick={() => scrollToSection('menu-creative-section')}>↓</div>
-      </section>
-
-      <div className="blue-ticker-banner">
-        <div className="ticker-track">
-          <span>РЕКЛАМНЫЕ КРЕАТИВЫ • РЕКЛАМНЫЕ КРЕАТИВЫ • РЕКЛАМНЫЕ КРЕАТИВЫ • РЕКЛАМНЫЕ КРЕАТИВЫ • РЕКЛАМНЫЕ КРЕАТИВЫ • РЕКЛАМНЫЕ КРЕАТИВЫ • РЕКЛАМНЫЕ КРЕАТИВЫ • РЕКЛАМНЫЕ КРЕАТИВЫ</span>
-        </div>
-      </div>
-
-      {/* СЕКЦИЯ 3: МЕНЮ 1 — КРЕАТИВЫ */}
-      <section className="snap-section hero-section" id="menu-creative-section">
-        <img src={allBg} alt="Фон" className="hero-background-img" />
-        <img src={decor1Right} alt="" className="menu-decor decor-bottom-right parallax-decor" style={{ transform: `translateY(${getParallaxOffset('menu-creative-section', 0.15)}px)` }} />
-        <img src={decor1Left} alt="" className="menu-decor decor-top-left parallax-decor" style={{ transform: `translateY(${getParallaxOffset('menu-creative-section', -0.2)}px)` }} />
-        <Player defaultImage={oneImg} scrollToSection={scrollToSection} />
         <div className="scroll-next-arrow hero-scroll-arrow" onClick={() => scrollToSection('creative-section')}>↓</div>
       </section>
 
@@ -414,6 +374,7 @@ function App() {
 
       {/* СЕКЦИЯ 4а: КЕЙС MONSTER ENERGY CANDY */}
       <section className="snap-section" id="creative-section">
+        <CaseDecor left={decor1Left} right={decor1Right} />
         <div className="app-container">
           <div className="section-title">1. РЕКЛАМНЫЕ КРЕАТИВЫ</div>
           <CaseBlockCandy />
@@ -429,8 +390,43 @@ function App() {
 
       {/* СЕКЦИЯ 4б: КЕЙС ALTA HOTEL */}
       <section className="snap-section" id="alta-section">
+        <CaseDecor left={decor2Left} right={decor2Right} />
         <div className="app-container">
           <CaseBlock />
+        </div>
+        <div className="scroll-next-arrow hero-scroll-arrow" onClick={() => scrollToSection('labels-section')}>↓</div>
+      </section>
+
+      <div className="blue-ticker-banner">
+        <div className="ticker-track">
+          <span>{Array(8).fill('ЭТИКЕТКИ ДЛЯ ПЕЧАТИ').join(' • ')}</span>
+        </div>
+      </div>
+
+      <section className="snap-section" id="labels-section" aria-labelledby="labels-title">
+        <CaseDecor left={decor3Left} right={decor3Right} />
+        <div className="app-container">
+          <div className="case-glass-block">
+            <div className="case-header">
+              <div className="case-title-section">
+                <h2 className="case-subtitle" id="labels-title">Этикетки для печати</h2>
+                <p className="case-description">Рабочие макеты из типографии для продуктов, напитков и косметики</p>
+              </div>
+              <button type="button" className="case-open-btn" onClick={() => setIsLabelCaseOpen(true)}>Открыть</button>
+            </div>
+            <div className="case-preview-grid labels-preview-grid">
+              {labelWorks.map((work, index) => (
+                <button
+                  key={work.img}
+                  type="button"
+                  className="case-preview-item"
+                  onClick={() => setSelectedLabelIndex(index)}
+                >
+                  <img src={work.img} alt={work.title} loading="lazy" />
+                </button>
+              ))}
+            </div>
+          </div>
         </div>
         <div className="scroll-next-arrow hero-scroll-arrow" onClick={() => scrollToSection('creative-works-section')}>↓</div>
       </section>
@@ -443,6 +439,7 @@ function App() {
 
       {/* СЕКЦИЯ 4в: ОСТАЛЬНЫЕ РЕКЛАМНЫЕ КРЕАТИВЫ */}
       <section className="snap-section" id="creative-works-section">
+        <CaseDecor left={decor4Left} right={decor4Right} />
         <div className="app-container page-view">
           <div className="section-title">1. РЕКЛАМНЫЕ КРЕАТИВЫ</div>
           <div className="vector-grid">
@@ -460,61 +457,6 @@ function App() {
             ))}
           </div>
         </div>
-        <div className="scroll-next-arrow hero-scroll-arrow" onClick={() => scrollToSection('menu-video-section')}>↓</div>
-      </section>
-
-      <div className="blue-ticker-banner">
-        <div className="ticker-track">
-          <span>ВИДЕОМОНТАЖ • ВИДЕОМОНТАЖ • ВИДЕОМОНТАЖ • ВИДЕОМОНТАЖ • ВИДЕОМОНТАЖ • ВИДЕОМОНТАЖ • ВИДЕОМОНТАЖ • ВИДЕОМОНТАЖ • ВИДЕОМОНТАЖ</span>
-        </div>
-      </div>
-
-      {/* СЕКЦИЯ 5: МЕНЮ 2 — ВИДЕОМОНТАЖ */}
-      <section className="snap-section hero-section" id="menu-video-section">
-        <img src={allBg} alt="Фон" className="hero-background-img" />
-        <img src={decor2Left} alt="" className="menu-decor decor-top-left parallax-decor" style={{ transform: `translateY(${getParallaxOffset('menu-video-section', -0.25)}px)` }} />
-        <img src={decor2Right} alt="" className="menu-decor decor-bottom-right parallax-decor" style={{ transform: `translateY(${getParallaxOffset('menu-video-section', 0.2)}px)` }} />
-        <Player defaultImage={twoImg} scrollToSection={scrollToSection} />
-        <div className="scroll-next-arrow hero-scroll-arrow" onClick={() => scrollToSection('video-section')}>↓</div>
-      </section>
-
-      <div className="blue-ticker-banner">
-        <div className="ticker-track">
-          <span>ВИДЕОМОНТАЖ • ВИДЕОМОНТАЖ • ВИДЕОМОНТАЖ • ВИДЕОМОНТАЖ • ВИДЕОМОНТАЖ • ВИДЕОМОНТАЖ • ВИДЕОМОНТАЖ • ВИДЕОМОНТАЖ • ВИДЕОМОНТАЖ</span>
-        </div>
-      </div>
-
-      {/* СЕКЦИЯ 6: 2. ВИДЕОМОНТАЖ */}
-      <section className="snap-section" id="video-section">
-        <div className="app-container">
-          <div className="section-title">2. ВИДЕОМОНТАЖ</div>
-          <div className="vector-grid">
-            {videoWorks.map((work, index) => (
-              <div key={work.id} className="vector-card doc-card aero-card" onClick={() => setSelectedVideoIndex(index)}>
-                <div className="vector-img-wrapper">
-                  <video src={work.file} className="video-preview" muted loop preload="metadata" style={{ width: '100%', height: '100%', objectFit: 'cover', borderRadius: '10px' }} />
-                  <div className="play-button-overlay"></div>
-                </div>
-                <span className="doc-card-title" style={{ marginTop: '15px' }}>{work.title}</span>
-              </div>
-            ))}
-          </div>
-        </div>
-        <div className="scroll-next-arrow hero-scroll-arrow" onClick={() => scrollToSection('menu-vector-section')}>↓</div>
-      </section>
-
-      <div className="blue-ticker-banner">
-        <div className="ticker-track">
-          <span>ВЕКТОРНАЯ ГРАФИКА • ВЕКТОРНАЯ ГРАФИКА • ВЕКТОРНАЯ ГРАФИКА • ВЕКТОРНАЯ ГРАФИКА • ВЕКТОРНАЯ ГРАФИКА • ВЕКТОРНАЯ ГРАФИКА</span>
-        </div>
-      </div>
-
-      {/* СЕКЦИЯ 7: МЕНЮ 3 — ВЕКТОРНАЯ ГРАФИКА */}
-      <section className="snap-section hero-section" id="menu-vector-section">
-        <img src={allBg} alt="Фон" className="hero-background-img" />
-        <img src={decor3Right} alt="" className="menu-decor decor-bottom-right parallax-decor" style={{ transform: `translateY(${getParallaxOffset('menu-vector-section', 0.18)}px)` }} />
-        <img src={decor3Left} alt="" className="menu-decor decor-top-left parallax-decor" style={{ transform: `translateY(${getParallaxOffset('menu-vector-section', -0.22)}px)` }} />
-        <Player defaultImage={threeImg} scrollToSection={scrollToSection} />
         <div className="scroll-next-arrow hero-scroll-arrow" onClick={() => scrollToSection('vector-section')}>↓</div>
       </section>
 
@@ -524,51 +466,14 @@ function App() {
         </div>
       </div>
 
-      {/* СЕКЦИЯ 8: 3. ВЕКТОРНАЯ ГРАФИКА */}
+      {/* СЕКЦИЯ 8: 2. ВЕКТОРНАЯ ГРАФИКА */}
       <section className="snap-section" id="vector-section">
         <div className="app-container">
-          <div className="section-title">3. ВЕКТОРНАЯ ГРАФИКА</div>
+          <div className="section-title">2. ВЕКТОРНАЯ ГРАФИКА</div>
           <div className="vector-grid">
             {vectorWorks.map((work, index) => (
               <div key={work.id} className="vector-card aero-card" onClick={() => setSelectedImageIndex(index)}>
                 <div className="vector-img-wrapper"><img src={work.img} alt={work.title} /></div>
-              </div>
-            ))}
-          </div>
-        </div>
-        <div className="scroll-next-arrow hero-scroll-arrow" onClick={() => scrollToSection('menu-copywrite-section')}>↓</div>
-      </section>
-
-      <div className="blue-ticker-banner">
-        <div className="ticker-track">
-          <span>КОПИРАЙТИНГ • КОПИРАЙТИНГ • КОПИРАЙТИНГ • КОПИРАЙТИНГ • КОПИРАЙТИНГ • КОПИРАЙТИНГ • КОПИРАЙТИНГ • КОПИРАЙТИНГ</span>
-        </div>
-      </div>
-
-      {/* СЕКЦИЯ 9: МЕНЮ 4 — КОПИРАЙТИНГ */}
-      <section className="snap-section hero-section" id="menu-copywrite-section">
-        <img src={allBg} alt="Фон" className="hero-background-img" />
-        <img src={decor4Left} alt="" className="menu-decor decor-top-left parallax-decor" style={{ transform: `translateY(${getParallaxOffset('menu-copywrite-section', -0.3)}px)` }} />
-        <img src={decor4Right} alt="" className="menu-decor decor-bottom-right parallax-decor" style={{ transform: `translateY(${getParallaxOffset('menu-copywrite-section', 0.25)}px)` }} />
-        <Player defaultImage={fourImg} scrollToSection={scrollToSection} />
-        <div className="scroll-next-arrow hero-scroll-arrow" onClick={() => scrollToSection('copywrite-section')}>↓</div>
-      </section>
-
-      <div className="blue-ticker-banner">
-        <div className="ticker-track">
-          <span>КОПИРАЙТИНГ • КОПИРАЙТИНГ • КОПИРАЙТИНГ • КОПИРАЙТИНГ • КОПИРАЙТИНГ • КОПИРАЙТИНГ • КОПИРАЙТИНГ • КОПИРАЙТИНГ</span>
-        </div>
-      </div>
-
-      {/* СЕКЦИЯ 10: 4. КОПИРАЙТИНГ */}
-      <section className="snap-section" id="copywrite-section">
-        <div className="app-container">
-          <div className="section-title">4. КОПИРАЙТИНГ</div>
-          <div className="vector-grid">
-            {copywritingWorks.map((work) => (
-              <div key={work.id} className="vector-card doc-card aero-card" onClick={() => setSelectedPdf(work.file)}>
-                <div className="vector-img-wrapper"><img src={docIcon} alt="PDF Document" /></div>
-                <span className="doc-card-title" style={{ marginTop: '15px' }}>{work.title}</span>
               </div>
             ))}
           </div>
@@ -589,6 +494,26 @@ function App() {
         </div>
       )}
 
+      {isLabelCaseOpen && (
+        <CaseDetail
+          theme="labels"
+          sections={labelSections}
+          initialSection={labelSections[0].id}
+          onClose={() => setIsLabelCaseOpen(false)}
+        />
+      )}
+
+      {selectedLabelIndex !== null && (
+        <div className="image-modal-overlay" onClick={() => setSelectedLabelIndex(null)} onWheel={(e) => e.stopPropagation()}>
+          <button type="button" className="nav-arrow left-arrow" aria-label="Предыдущая этикетка" onClick={(e) => { e.stopPropagation(); stepLabel(-1); }}>‹</button>
+          <div className="image-modal-wrapper" onClick={(e) => e.stopPropagation()}>
+            <button type="button" className="modal-close-btn" aria-label="Закрыть" onClick={() => setSelectedLabelIndex(null)}>×</button>
+            <ZoomableImage key={selectedLabelIndex} src={labelWorks[selectedLabelIndex].img} alt={labelWorks[selectedLabelIndex].title} />
+          </div>
+          <button type="button" className="nav-arrow right-arrow" aria-label="Следующая этикетка" onClick={(e) => { e.stopPropagation(); stepLabel(1); }}>›</button>
+        </div>
+      )}
+
       {selectedCreativeIndex !== null && (
         <div className="image-modal-overlay" onClick={() => setSelectedCreativeIndex(null)}>
           <button className="nav-arrow left-arrow" onClick={showPrevCreative}>‹</button>
@@ -597,17 +522,6 @@ function App() {
             <ZoomableImage src={creativeWorks[selectedCreativeIndex].img} alt={creativeWorks[selectedCreativeIndex].title} />
           </div>
           <button className="nav-arrow right-arrow" onClick={showNextCreative}>›</button>
-        </div>
-      )}
-
-      {selectedVideoIndex !== null && (
-        <div className="image-modal-overlay" onClick={() => setSelectedVideoIndex(null)}>
-          <button className="nav-arrow left-arrow" onClick={showPrevVideo}>‹</button>
-          <div className="image-modal-wrapper" onClick={(e) => e.stopPropagation()}>
-            <button className="modal-close-btn" onClick={() => setSelectedVideoIndex(null)}>×</button>
-            <video key={videoWorks[selectedVideoIndex].file} src={videoWorks[selectedVideoIndex].file} controls autoPlay style={{ maxWidth: '100%', maxHeight: '80vh', borderRadius: '12px', boxShadow: '0 20px 40px rgba(0,0,0,0.5)' }} />
-          </div>
-          <button className="nav-arrow right-arrow" onClick={showNextVideo}>›</button>
         </div>
       )}
 
