@@ -56,7 +56,7 @@ function scrollToHeading(scroller, heading, behavior = 'instant') {
     scroller.scrollTo({ top, behavior });
 }
 
-export default function CaseDetail({ theme, sections, initialSection, onClose }) {
+export default function CaseDetail({ theme, sections, initialSection, onClose, renderHeroMedia }) {
     const dialogRef = useRef(null);
     const scrollerRef = useRef(null);
     const sectionMenuRef = useRef(null);
@@ -147,7 +147,7 @@ export default function CaseDetail({ theme, sections, initialSection, onClose })
                             {sections.map((section) => (
                                 <li key={section.id}>
                                     <button type="button" onClick={() => jumpTo(section.id)}>
-                                        {section === hero ? 'Обложка' : getSectionTitle(section)}
+                                        {section === hero ? hero.navigationTitle ?? 'Обложка' : getSectionTitle(section)}
                                         <span aria-hidden="true">↗</span>
                                     </button>
                                 </li>
@@ -170,7 +170,9 @@ export default function CaseDetail({ theme, sections, initialSection, onClose })
                         </div>
                     </header>
 
-                    {cover && <CaseMedia media={cover} cover onOpen={() => openGallery([cover], 0)} />}
+                    {renderHeroMedia
+                        ? renderHeroMedia(openGallery)
+                        : cover && <CaseMedia media={cover} cover onOpen={() => openGallery([cover], 0)} />}
 
                     {hero.content && (
                         <div className="case-detail-intro">

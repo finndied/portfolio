@@ -100,6 +100,73 @@ body {
     padding: 0;
 }
 
+#hero-section > .hero-scroll-arrow {
+    background: transparent;
+    border: 0;
+}
+
+@media (max-width: 768px) {
+    #hero-section {
+        width: 100%;
+        height: 100svh;
+        padding: 80px 12px;
+        isolation: isolate;
+        background: #0755a4;
+
+        &::before {
+            content: '';
+            position: absolute;
+            inset: -24px;
+            background: linear-gradient(180deg, #04428588, #04223a99),
+                url('./assets/header-bg.webp') center / cover;
+            filter: blur(20px);
+            z-index: -1;
+        }
+
+        > .hero-background-img {
+            position: relative;
+            inset: auto;
+            width: 100%;
+            max-height: 100%;
+            height: auto;
+            object-fit: contain;
+            border-radius: 14px;
+            box-shadow: 0 14px 36px #001c3e59;
+        }
+
+        .header-nav-aero {
+            top: max(16px, env(safe-area-inset-top));
+            width: calc(100% - 24px);
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: clamp(4px, 2vw, 10px);
+        }
+
+        .aero-glass-btn {
+            min-height: 44px;
+            padding: 8px 2px;
+            border-radius: 13px;
+            font-size: clamp(10px, 3.35vw, 15px);
+        }
+
+        > .hero-scroll-arrow {
+            bottom: max(20px, env(safe-area-inset-bottom));
+            margin-top: 0;
+        }
+    }
+
+    #about-section {
+        width: 100%;
+        height: auto;
+        min-height: 100svh;
+        padding-bottom: 72px;
+
+        .about-card-modern {
+            max-height: none;
+        }
+    }
+}
+
 /* СТРЕЛКА ПРОКРУТКИ НА ПЕРВОМ ЭКРАНЕ */
 .hero-scroll-arrow {
     position: absolute;
@@ -135,19 +202,6 @@ body {
     }
 }
 
-.app-container.page-view {
-    padding: 40px 40px;
-    margin-top: 0;
-    min-height: 100vh;
-    height: auto;
-    background: url('./assets/all.png') no-repeat center center fixed;
-    background-size: cover;
-    color: #ffffff;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-}
-
 .page-description {
     font-size: 18px;
     opacity: 0.8;
@@ -157,21 +211,19 @@ body {
 
 .vector-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 30px;
     width: 100%;
     margin-top: 20px;
 
-    @media (max-width: 768px) {
-        grid-template-columns: repeat(2, 1fr);
+    @media (max-width: 1024px) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
-    @media (max-width: 480px) {
-        grid-template-columns: 1fr;
-    }
 }
 
 .vector-card {
+    min-width: 0;
     background: rgba(255, 255, 255, 0.04);
     border: 1px solid rgba(255, 255, 255, 0.1);
     border-radius: 16px;
@@ -308,6 +360,28 @@ body {
     position: relative;
     scroll-snap-align: start;
     /* Фиксирует секцию точно по верху экрана */
+}
+
+.snap-section.work-gallery-section {
+    height: auto;
+    min-height: 100svh;
+    padding-bottom: 88px;
+}
+
+.snap-section.case-section {
+    align-items: center;
+    height: auto;
+    min-height: 100svh;
+    padding-block: 64px;
+
+    .case-glass-block {
+        margin-block: 0;
+    }
+
+    > .hero-scroll-arrow {
+        bottom: 16px;
+        margin-top: 0;
+    }
 }
 
 .snap-trigger {
@@ -1062,9 +1136,6 @@ h4 {
         max-width: 100%;
     }
 
-    .vector-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
 }
 
 @media (max-width: 768px) {
@@ -1217,19 +1288,54 @@ h4 {
 }
 
 @media (max-width: 768px) {
+    .snap-section.case-section {
+        padding-block: 96px;
+    }
+
+    .snap-section.work-gallery-section {
+        padding-bottom: 104px;
+    }
+
+    .snap-section.case-section > .hero-scroll-arrow,
+    .snap-section.work-gallery-section > .hero-scroll-arrow {
+        bottom: calc(58px + env(safe-area-inset-bottom));
+    }
+
     .frutiger-bubble-nav {
-        right: 15px;
-        gap: 12px;
+        top: auto;
+        right: auto;
+        bottom: max(10px, env(safe-area-inset-bottom));
+        left: 50%;
+        flex-direction: row;
+        gap: clamp(4px, 2vw, 12px);
+        transform: translate(-50%, 65px);
+
+        &.visible {
+            transform: translateX(-50%);
+        }
     }
 
     .aero-bubble-btn {
-        width: 42px;
-        height: 42px;
+        width: clamp(30px, 10vw, 42px);
+        height: clamp(30px, 10vw, 42px);
         font-size: 17px;
     }
 }
 
+@media (max-height: 480px) {
+    .frutiger-bubble-nav {
+        gap: 8px;
+    }
+
+    .aero-bubble-btn {
+        width: clamp(28px, 10dvh, 42px);
+        height: clamp(28px, 10dvh, 42px);
+        font-size: 15px;
+    }
+}
+
 .blue-ticker-banner {
+    visibility: hidden;
     width: 100%;
     height: 36px;
     background: linear-gradient(195deg, #ffffff 0%, #a9d1ff 50%, #ffffff00 100%);
@@ -1243,6 +1349,10 @@ h4 {
     box-shadow:
         inset 0 1px 2px rgba(255, 255, 255, 0.8),
         0 2px 10px rgba(13, 71, 161, 0.2);
+}
+
+.snap-container.is-page-scrolling > .blue-ticker-banner {
+    visibility: visible;
 }
 
 .ticker-track {

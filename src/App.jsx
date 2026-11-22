@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import './App.scss';
 import CaseBlock from './assets/CaseBlock';
 import CaseBlockCandy from './assets/CaseBlockCandy';
+import CaseBlockStaySlay from './assets/CaseBlockStaySlay';
 import CaseDetail from './assets/CaseDetail';
 import label1 from './assets/makets/photo_1_2026-11-16_19-57-46.jpg';
 import label2 from './assets/makets/photo_2_2026-11-16_19-57-46.jpg';
@@ -176,12 +177,14 @@ function App() {
   const [activeSectionId, setActiveSectionId] = useState('hero-section');
 
   const containerRef = useRef(null);
-  const currentSectionRef = useRef(0);
-  const isManualScrollingRef = useRef(false);
 
   const portfolioNavItems = [
-    { id: 'creative-section', num: 1, title: 'Рекламные креативы' },
-    { id: 'vector-section', num: 2, title: 'Векторная графика' },
+    { id: 'stay-slay-section', title: 'Дизайн карточек одежды для Ozon' },
+    { id: 'creative-section', title: 'Monster Energy Candy' },
+    { id: 'alta-section', title: 'ALTA HOTEL' },
+    { id: 'labels-section', title: 'Этикетки для печати' },
+    { id: 'creative-works-section', title: 'Рекламные креативы' },
+    { id: 'vector-section', title: 'Векторная графика' },
   ];
 
   const creativeWorks = [
@@ -244,87 +247,116 @@ function App() {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [selectedCreativeIndex, selectedImageIndex, selectedLabelIndex]);
 
-  // Отслеживание текущей секции
   useEffect(() => {
-    const sections = document.querySelectorAll('.snap-section');
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (isManualScrollingRef.current) return;
-        const visibleEntry = entries.find((e) => e.isIntersecting);
-        if (visibleEntry) {
-          const index = Array.from(sections).indexOf(visibleEntry.target);
-          if (index !== -1) { currentSectionRef.current = index; setActiveSectionId(visibleEntry.target.id); }
-        }
-      },
-      { threshold: 0.6 }
-    );
-    sections.forEach((sec) => observer.observe(sec));
-    return () => observer.disconnect();
-  }, []);
-
-  // Snap-скролл колесиком
-  useEffect(() => {
-    let isScrolling = false;
-    const sections = document.querySelectorAll('.snap-section');
-
-    const handleWheel = (e) => {
-      if (document.body.classList.contains('case-open')) return;
-      e.preventDefault();
-      if (isScrolling) return;
-      if (e.deltaY > 0) { if (currentSectionRef.current < sections.length - 1) currentSectionRef.current++; }
-      else { if (currentSectionRef.current > 0) currentSectionRef.current--; }
-      isScrolling = true;
-      sections[currentSectionRef.current].scrollIntoView({ behavior: 'smooth', block: 'start' });
-      setTimeout(() => { isScrolling = false; }, 800);
+    const container = containerRef.current;
+    const sections = Array.from(container.querySelectorAll('.snap-section'));
+    const updateActiveSection = () => {
+      const viewportCenter = window.innerHeight / 2;
+      const current = sections.find((section) => section.getBoundingClientRect().bottom > viewportCenter);
+      setActiveSectionId(current?.id ?? sections.at(-1)?.id);
     };
 
-    window.addEventListener('wheel', handleWheel, { passive: false });
-    return () => window.removeEventListener('wheel', handleWheel);
+    let wheelUnlock;
+    let tickerTimeout;
+    const handlePageScroll = (event) => {
+      if (event.target !== container && event.target !== document && event.target !== document.body) return;
+      updateActiveSection();
+      container.classList.add('is-page-scrolling');
+      window.clearTimeout(tickerTimeout);
+      tickerTimeout = window.setTimeout(() => container.classList.remove('is-page-scrolling'), 120);
+    };
+    const handleSectionWheel = (event) => {
+      if (event.defaultPrevented || event.ctrlKey || !event.deltaY || Math.abs(event.deltaX) >= Math.abs(event.deltaY)) return;
+      if (document.body.classList.contains('case-open') || event.target.closest?.('.modal-overlay, .image-modal-overlay, .pdf-modal-overlay')) return;
+
+      if (wheelUnlock !== undefined) {
+        event.preventDefault();
+        return;
+      }
+
+      const viewportHeight = window.innerHeight;
+      const index = sections.findIndex((section) => section.getBoundingClientRect().bottom > 2);
+      if (index === -1) return;
+
+      const bounds = sections[index].getBoundingClientRect();
+      const forward = event.deltaY > 0;
+      const canScrollInside = bounds.height > viewportHeight + 2 &&
+        (forward ? bounds.top <= 2 && bounds.bottom > viewportHeight + 2 : bounds.top < -2);
+      if (canScrollInside) {
+        const scroller = [container, document.body, document.scrollingElement]
+          .find((element) => element && element.scrollHeight > element.clientHeight + 2);
+        const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? viewportHeight : 1;
+        const distanceToEdge = forward ? bounds.bottom - viewportHeight : -bounds.top;
+        event.preventDefault();
+        scroller?.scrollBy({ top: Math.sign(event.deltaY) * Math.min(Math.abs(event.deltaY) * unit, distanceToEdge), behavior: 'instant' });
+        return;
+      }
+
+      const nextIndex = forward ? index + (bounds.top > 2 ? 0 : 1) : index - 1;
+      const next = sections[nextIndex];
+      if (!next) return;
+
+      event.preventDefault();
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      next.scrollIntoView({
+        behavior: reducedMotion ? 'instant' : 'smooth',
+        block: !forward && next.offsetHeight > viewportHeight + 2 ? 'end' : 'start',
+      });
+      wheelUnlock = window.setTimeout(() => { wheelUnlock = undefined; }, reducedMotion ? 220 : 750);
+    };
+
+    window.addEventListener('scroll', handlePageScroll, { capture: true, passive: true });
+    window.addEventListener('resize', updateActiveSection);
+    window.addEventListener('wheel', handleSectionWheel, { passive: false });
+    updateActiveSection();
+    return () => {
+      window.removeEventListener('scroll', handlePageScroll, true);
+      window.removeEventListener('resize', updateActiveSection);
+      window.removeEventListener('wheel', handleSectionWheel);
+      window.clearTimeout(wheelUnlock);
+      window.clearTimeout(tickerTimeout);
+      container.classList.remove('is-page-scrolling');
+    };
   }, []);
 
   const scrollToSection = (id) => {
-    const element = document.getElementById(id);
-    if (!element) return;
-    const sections = Array.from(document.querySelectorAll('.snap-section'));
-    const index = sections.indexOf(element);
-    if (index !== -1) {
-      isManualScrollingRef.current = true;
-      currentSectionRef.current = index;
-      setActiveSectionId(id);
-      element.scrollIntoView({ behavior: 'smooth' });
-      setTimeout(() => { isManualScrollingRef.current = false; }, 850);
-    }
+    document.getElementById(id)?.scrollIntoView({
+      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
+      block: 'start',
+    });
   };
 
-  const activeBubbleNum = activeSectionId === 'vector-section' ? 2 : 1;
   const showSidebar = activeSectionId !== 'hero-section' && activeSectionId !== 'about-section';
 
   return (
     <div className="snap-container" ref={containerRef}>
 
       {/* ПЛАВАЮЩАЯ НАВИГАЦИЯ */}
-      <div className={`frutiger-bubble-nav ${showSidebar ? 'visible' : ''}`}>
-        {portfolioNavItems.map((item) => (
+      <nav className={`frutiger-bubble-nav ${showSidebar ? 'visible' : ''}`} aria-label="Разделы портфолио" inert={!showSidebar}>
+        {portfolioNavItems.map((item, index) => (
           <button
             key={item.id}
-            className={`aero-bubble-btn ${activeBubbleNum === item.num ? 'active' : ''}`}
+            type="button"
+            className={`aero-bubble-btn ${activeSectionId === item.id ? 'active' : ''}`}
             onClick={() => scrollToSection(item.id)}
             title={item.title}
+            aria-label={`${index + 1}. ${item.title}`}
+            aria-current={activeSectionId === item.id ? 'location' : undefined}
           >
-            {item.num}
+            {index + 1}
           </button>
         ))}
-      </div>
+      </nav>
 
       {/* СЕКЦИЯ 1: HERO */}
       <section className="snap-section hero-section" id="hero-section">
         <header className="header-nav-aero">
           <button className="aero-glass-btn" onClick={() => scrollToSection('about-section')}>ОБО МНЕ</button>
-          <button className="aero-glass-btn" onClick={() => scrollToSection('creative-section')}>РАБОТЫ</button>
+          <button className="aero-glass-btn" onClick={() => scrollToSection('stay-slay-section')}>РАБОТЫ</button>
           <button className="aero-glass-btn" onClick={() => setIsModalOpen(true)}>СВЯЗАТЬСЯ</button>
         </header>
-        <img src={headerImage} alt="Portfolio Hero" className="hero-background-img" />
-        <div className="scroll-next-arrow hero-scroll-arrow" onClick={() => scrollToSection('about-section')}>↓</div>
+        <img src={headerImage} alt="Портфолио Ильи" className="hero-background-img" />
+        <button type="button" className="scroll-next-arrow hero-scroll-arrow" aria-label="Перейти к разделу «Обо мне»" onClick={() => scrollToSection('about-section')}>↓</button>
       </section>
 
       {/* СЕКЦИЯ 2: ОБО МНЕ */}
@@ -343,27 +375,14 @@ function App() {
             </div>
             <div className="about-divider" />
             <div className="about-row column">
-              <span className="about-tag">[ ОПЫТ И НАВЫКИ ]</span>
-              <div className="about-text">
-                <p>В Forward Development работал контент-менеджером учебного портала.</p>
-                <div className="about-grid-list">
-                  <div className="about-col">
-                    <div className="about-col-title">ДИЗАЙН И ИЛЛЮСТРАЦИИ</div>
-                    <ul className="about-list">
-                      <li>Дизайн и графика для 12 мини-игр АПК «Forward. Дорога без опасности».</li>
-                      <li>Авторская графика (Photoshop / Illustrator) для «Интерактивной автошколы».</li>
-                      <li>Иллюстративный материал для учебных конспектов.</li>
-                    </ul>
-                  </div>
-                </div>
-                <p style={{ marginTop: '12px' }}>Быстро разбираюсь в логике сложных продуктов, использую ИИ для автоматизации рутины и создаю контент по бренд-гайдам.</p>
-              </div>
+              <span className="about-tag">[ ПРЕДЫДУЩИЙ ОПЫТ ]</span>
+              <p className="about-text">В Forward Development создавал рекламную графику, иллюстрации и элементы интерфейсов. Разработал визуальную концепцию и отрисовал графику для 12 обучающих мини-игр «Forward. Дорога без опасности», оформлял плакаты и стенды для «Интерактивной автошколы». Самостоятельно доводил задачи до готовых материалов для публикации и печати, создавал 2D-анимацию в After Effects.</p>
             </div>
             <div className="about-divider" />
             <div className="about-tools">CORELDRAW - ADOBE PHOTOSHOP - ADOBE ILLUSTRATOR - AFTER EFFECTS - FIGMA</div>
           </div>
         </div>
-        <div className="scroll-next-arrow hero-scroll-arrow" onClick={() => scrollToSection('creative-section')}>↓</div>
+        <div className="scroll-next-arrow hero-scroll-arrow" onClick={() => scrollToSection('stay-slay-section')}>↓</div>
       </section>
 
       <div className="blue-ticker-banner">
@@ -372,8 +391,24 @@ function App() {
         </div>
       </div>
 
+      <section className="snap-section case-section" id="stay-slay-section" aria-labelledby="stay-slay-title">
+        <CaseDecor left={decor3Left} right={decor3Right} />
+        <div className="app-container">
+          <div className="section-title">1. РЕКЛАМНЫЕ КРЕАТИВЫ</div>
+          <CaseBlockStaySlay />
+        </div>
+        <button
+          type="button"
+          className="scroll-next-arrow hero-scroll-arrow"
+          aria-label="К кейсу Monster Energy Candy"
+          onClick={() => scrollToSection('creative-section')}
+        >
+          ↓
+        </button>
+      </section>
+
       {/* СЕКЦИЯ 4а: КЕЙС MONSTER ENERGY CANDY */}
-      <section className="snap-section" id="creative-section">
+      <section className="snap-section case-section" id="creative-section">
         <CaseDecor left={decor1Left} right={decor1Right} />
         <div className="app-container">
           <div className="section-title">1. РЕКЛАМНЫЕ КРЕАТИВЫ</div>
@@ -389,7 +424,7 @@ function App() {
       </div>
 
       {/* СЕКЦИЯ 4б: КЕЙС ALTA HOTEL */}
-      <section className="snap-section" id="alta-section">
+      <section className="snap-section case-section" id="alta-section">
         <CaseDecor left={decor2Left} right={decor2Right} />
         <div className="app-container">
           <CaseBlock />
@@ -403,7 +438,7 @@ function App() {
         </div>
       </div>
 
-      <section className="snap-section" id="labels-section" aria-labelledby="labels-title">
+      <section className="snap-section case-section" id="labels-section" aria-labelledby="labels-title">
         <CaseDecor left={decor3Left} right={decor3Right} />
         <div className="app-container">
           <div className="case-glass-block">
@@ -438,9 +473,9 @@ function App() {
       </div>
 
       {/* СЕКЦИЯ 4в: ОСТАЛЬНЫЕ РЕКЛАМНЫЕ КРЕАТИВЫ */}
-      <section className="snap-section" id="creative-works-section">
+      <section className="snap-section work-gallery-section" id="creative-works-section">
         <CaseDecor left={decor4Left} right={decor4Right} />
-        <div className="app-container page-view">
+        <div className="app-container">
           <div className="section-title">1. РЕКЛАМНЫЕ КРЕАТИВЫ</div>
           <div className="vector-grid">
             {creativeWorks.map((work, index) => (
@@ -467,7 +502,7 @@ function App() {
       </div>
 
       {/* СЕКЦИЯ 8: 2. ВЕКТОРНАЯ ГРАФИКА */}
-      <section className="snap-section" id="vector-section">
+      <section className="snap-section work-gallery-section" id="vector-section">
         <div className="app-container">
           <div className="section-title">2. ВЕКТОРНАЯ ГРАФИКА</div>
           <div className="vector-grid">
