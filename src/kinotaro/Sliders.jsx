@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import Model from './Model';
 import { Arrows, Image, Media } from './Elements';
-import { cards, visuals, mod } from './data';
+import { cards, visuals, mod, src } from './data';
 import { cx } from './styles';
 
 export function CardSlider(){
@@ -12,10 +12,19 @@ export function CardSlider(){
 
 const kinotaroSlides = visuals.map(([title, file]) => ({ title, file }))
 
-export function VisualSlider({ slides = kinotaroSlides, renderSlide, compact = false } = {}){
+export function VisualSlider({ slides = kinotaroSlides, renderSlide, imageSource = src, compact = false } = {}){
  const [visual,setVisual]=useState(0),[previousVisual,setPreviousVisual]=useState(null),[visualDirection,setVisualDirection]=useState(1);
  const visualBusy=useRef(false),visualTimers=useRef([]);
  useEffect(()=>()=>{visualTimers.current.forEach(clearTimeout)},[]);
+ useEffect(() => {
+  const images = slides.map(({ file }) => {
+   const image = new window.Image();
+   image.fetchPriority = 'low';
+   image.src = imageSource(file);
+   return image;
+  });
+  return () => images.forEach(image => image.removeAttribute('src'));
+ }, [slides, imageSource]);
  const moveVisual=(direction)=>{
   if(visualBusy.current)return;
   if(matchMedia('(prefers-reduced-motion: reduce)').matches){setVisual(v=>mod(v+direction,slides.length));return;}

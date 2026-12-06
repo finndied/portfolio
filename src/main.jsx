@@ -45,11 +45,11 @@ function Footer({ home = false }) {
   )
 }
 
-function Image({ item, eager = false, className = '' }) {
+function Image({ item, eager = false, lazy = false, className = '' }) {
   const [width, height] = sizes[item.file]
   return (
     <img className={className} src={asset(item.file)} width={width} height={height}
-      loading={eager ? 'eager' : 'lazy'} fetchPriority={eager ? 'high' : undefined}
+      loading={lazy ? 'lazy' : 'eager'} fetchPriority={eager ? 'high' : undefined}
       decoding={eager ? 'auto' : 'async'} alt={item.alt} />
   )
 }
@@ -193,7 +193,7 @@ function CasePage({ project }) {
                 <div key={rowIndex} className={`media-row shell ${row.layout || ''}`}>
                   {row.title && <h3>{row.title}</h3>}
                   {row.layout === 'carousel' ? (
-                    <VisualSlider compact slides={row.items.map(item => ({ ...item, title: item.caption || item.alt }))}
+                    <VisualSlider compact imageSource={asset} slides={row.items.map(item => ({ ...item, title: item.caption || item.alt }))}
                       renderSlide={(item, active) => active
                         ? <Media item={{ ...item, caption: null }} open={setEnlarged} />
                         : <Image item={{ ...item, alt: '' }} />} />
@@ -432,7 +432,7 @@ function Home() {
                 <a className="project-link" href={projectLink(project.slug)} aria-label={project.short || project.title}
                   onPointerEnter={moveOpenBadge} onPointerMove={moveOpenBadge}>
                   <span className="project-open-badge" aria-hidden="true">открыть</span>
-                  <Image item={project.preview || project.cover} />
+                  <Image item={project.preview || project.cover} lazy />
                   <div className="project-caption">
                     <div><h3>{project.short || project.title}</h3><p>{project.subtitle}</p></div>
                   </div>
