@@ -1,16 +1,17 @@
-# React + Vite
+# Портфолио Ильи
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+React, JavaScript и Vite. Для локального запуска использовались Node.js 22.14.0 и Yarn 1.22.22.
 
-Currently, two official plugins are available:
+```powershell
+yarn install --frozen-lockfile
+yarn dev
+```
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+Откройте http://127.0.0.1:5180/. Если зависимости уже установлены, достаточно `yarn dev`.
 
-## React Compiler
+Готовая сборка также открывается напрямую через `dist/index.html`. В этом режиме Node.js и сервер не нужны.
 
-The React Compiler is not enabled on this template. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Для проверки сборки выполните `yarn build`, затем запустите `yarn preview` из отдельного сеанса после остановки dev-сервера.
 
-## Expanding the ESLint configuration
+Порядок глав и состав медиа задаются в `src/projects.js`. В `public/media` находятся веб-копии изображений, ролики и постеры.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.

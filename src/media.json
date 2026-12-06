@@ -1,0 +1,482 @@
+{
+  "banner-tall.webp": [
+    769,
+    1348
+  ],
+  "banner-wide.webp": [
+    1717,
+    441
+  ],
+  "box-back.webp": [
+    1257,
+    2200
+  ],
+  "box-front.webp": [
+    1161,
+    2200
+  ],
+  "box-tray.webp": [
+    1201,
+    2200
+  ],
+  "candy-3d.webp": [
+    1920,
+    1080
+  ],
+  "candy-advertising.webp": [
+    1080,
+    1350
+  ],
+  "candy-candy-hero.webp": [
+    1920,
+    1080
+  ],
+  "candy-digital-creative.webp": [
+    720,
+    1080
+  ],
+  "candy-packaging.webp": [
+    1920,
+    1080
+  ],
+  "candy-visual-concept.webp": [
+    1920,
+    1080
+  ],
+  "card-akira.webp": [
+    1400,
+    2400
+  ],
+  "card-back.webp": [
+    1283,
+    2200
+  ],
+  "card-dexter.webp": [
+    1400,
+    2400
+  ],
+  "card-hannibal.webp": [
+    1400,
+    2400
+  ],
+  "card-leon.webp": [
+    1400,
+    2400
+  ],
+  "card-mononoke.webp": [
+    1400,
+    2400
+  ],
+  "card-saw.webp": [
+    1400,
+    2400
+  ],
+  "card-spirited-away.webp": [
+    1400,
+    2400
+  ],
+  "card-succession.webp": [
+    1400,
+    2400
+  ],
+  "card-taxi.webp": [
+    1400,
+    2400
+  ],
+  "card-walking-dead.webp": [
+    1400,
+    2400
+  ],
+  "hotel-alta-color.webp": [
+    1440,
+    789
+  ],
+  "hotel-alta-hotel-main.webp": [
+    1440,
+    789
+  ],
+  "hotel-alta-karusel-1.webp": [
+    1080,
+    1350
+  ],
+  "hotel-alta-karusel-2.webp": [
+    1080,
+    1350
+  ],
+  "hotel-alta-karusel-3.webp": [
+    1080,
+    1350
+  ],
+  "hotel-alta-karusel-4.webp": [
+    1080,
+    1350
+  ],
+  "hotel-alta-karusel-5.webp": [
+    1080,
+    1350
+  ],
+  "hotel-alta-karusel-6.webp": [
+    1080,
+    1350
+  ],
+  "hotel-alta-logo.webp": [
+    1440,
+    789
+  ],
+  "hotel-alta-menyu-obshee.webp": [
+    1440,
+    789
+  ],
+  "hotel-alta-moodboard.webp": [
+    1440,
+    789
+  ],
+  "hotel-alta-prezentaciya-podarochnogo-nabora.webp": [
+    1440,
+    789
+  ],
+  "hotel-alta-prezentaciya-vizitki.webp": [
+    1440,
+    789
+  ],
+  "hotel-alta-print-na-fartuke.webp": [
+    1440,
+    789
+  ],
+  "hotel-alta-reklamniy-banner-2.webp": [
+    1080,
+    1350
+  ],
+  "hotel-alta-reklamniy-banner-3.webp": [
+    1080,
+    1350
+  ],
+  "hotel-alta-reklamniy-banner.webp": [
+    1080,
+    1350
+  ],
+  "hotel-alta-stories-2.webp": [
+    1080,
+    1920
+  ],
+  "hotel-alta-stories.webp": [
+    1080,
+    1920
+  ],
+  "hotel-alta-tablichka-na-dver.webp": [
+    1440,
+    789
+  ],
+  "kinotaro-arcana.mp4": [
+    1080,
+    1080
+  ],
+  "kinotaro-arcana.webp": [
+    1080,
+    1080
+  ],
+  "kinotaro-billboard.mp4": [
+    1600,
+    900
+  ],
+  "kinotaro-billboard.webp": [
+    1600,
+    900
+  ],
+  "kinotaro-card.mp4": [
+    1920,
+    1080
+  ],
+  "kinotaro-card.webp": [
+    1920,
+    1080
+  ],
+  "kinotaro-finale.mp4": [
+    1920,
+    1080
+  ],
+  "kinotaro-finale.webp": [
+    1920,
+    1080
+  ],
+  "kinotaro-kv.webp": [
+    1920,
+    1080
+  ],
+  "kinotaro-main.mp4": [
+    1920,
+    1080
+  ],
+  "kinotaro-main.webp": [
+    1920,
+    1080
+  ],
+  "kinotaro-post.webp": [
+    1080,
+    1355
+  ],
+  "kinotaro-symbols.mp4": [
+    1080,
+    1080
+  ],
+  "kinotaro-symbols.webp": [
+    1080,
+    1080
+  ],
+  "label-1.webp": [
+    865,
+    712
+  ],
+  "label-2.webp": [
+    865,
+    712
+  ],
+  "label-3.webp": [
+    897,
+    798
+  ],
+  "label-4.webp": [
+    897,
+    798
+  ],
+  "label-5.webp": [
+    1301,
+    793
+  ],
+  "label-6.webp": [
+    1288,
+    821
+  ],
+  "label-7.webp": [
+    1198,
+    1071
+  ],
+  "label-8.webp": [
+    968,
+    829
+  ],
+  "label-9.webp": [
+    1432,
+    952
+  ],
+  "motion-1.mp4": [
+    1920,
+    1080
+  ],
+  "motion-1.webp": [
+    1920,
+    1080
+  ],
+  "motion-2.mp4": [
+    1920,
+    1080
+  ],
+  "motion-2.webp": [
+    1920,
+    1080
+  ],
+  "motion-3.mp4": [
+    1080,
+    1920
+  ],
+  "motion-3.webp": [
+    1080,
+    1920
+  ],
+  "motion-4.mp4": [
+    1928,
+    1072
+  ],
+  "motion-4.webp": [
+    1920,
+    1068
+  ],
+  "stay-slay-black-cover.webp": [
+    1200,
+    1600
+  ],
+  "stay-slay-black-details.webp": [
+    1200,
+    1600
+  ],
+  "stay-slay-black-fit.webp": [
+    1200,
+    1600
+  ],
+  "stay-slay-black-ozon.webp": [
+    751,
+    1600
+  ],
+  "stay-slay-black-patch.webp": [
+    1200,
+    1600
+  ],
+  "stay-slay-black-sizes.webp": [
+    1200,
+    1600
+  ],
+  "stay-slay-concept.webp": [
+    1920,
+    1080
+  ],
+  "stay-slay-cover.webp": [
+    1920,
+    1080
+  ],
+  "stay-slay-identity.webp": [
+    1920,
+    1080
+  ],
+  "stay-slay-merchandise.webp": [
+    1920,
+    1080
+  ],
+  "stay-slay-moodboard.webp": [
+    1920,
+    1080
+  ],
+  "stay-slay-orange-cover.webp": [
+    1200,
+    1600
+  ],
+  "stay-slay-orange-details.webp": [
+    1200,
+    1600
+  ],
+  "stay-slay-orange-fit.webp": [
+    1200,
+    1600
+  ],
+  "stay-slay-orange-ozon.webp": [
+    751,
+    1600
+  ],
+  "stay-slay-orange-patch.webp": [
+    1200,
+    1600
+  ],
+  "stay-slay-orange-sizes.webp": [
+    1200,
+    1600
+  ],
+  "stay-slay-white-colors.webp": [
+    1200,
+    1600
+  ],
+  "stay-slay-white-cover.webp": [
+    1200,
+    1600
+  ],
+  "stay-slay-white-details.webp": [
+    1200,
+    1600
+  ],
+  "stay-slay-white-fit.webp": [
+    1200,
+    1600
+  ],
+  "stay-slay-white-ozon.webp": [
+    751,
+    1600
+  ],
+  "stay-slay-white-patch.webp": [
+    1200,
+    1600
+  ],
+  "stay-slay-white-sizes.webp": [
+    1200,
+    1600
+  ],
+  "vector-01_01_02.webp": [
+    1250,
+    850
+  ],
+  "vector-01_01_07.webp": [
+    1250,
+    850
+  ],
+  "vector-01_01_09.webp": [
+    1250,
+    850
+  ],
+  "vector-01_01_12.webp": [
+    1250,
+    850
+  ],
+  "vector-01_01_13.webp": [
+    1250,
+    850
+  ],
+  "vector-02.webp": [
+    1800,
+    1013
+  ],
+  "vector-03.webp": [
+    1250,
+    850
+  ],
+  "vector-03_09_01.webp": [
+    1250,
+    850
+  ],
+  "vector-03_10_10.webp": [
+    1250,
+    850
+  ],
+  "vector-03_10_19.webp": [
+    1250,
+    850
+  ],
+  "vector-03_10_20.webp": [
+    1250,
+    850
+  ],
+  "vector-04.webp": [
+    1250,
+    850
+  ],
+  "vector-05.webp": [
+    1250,
+    850
+  ],
+  "vector-06.webp": [
+    1250,
+    850
+  ],
+  "vector-07.webp": [
+    1800,
+    1013
+  ],
+  "vector-08.webp": [
+    1800,
+    1013
+  ],
+  "vector-09.webp": [
+    1800,
+    1013
+  ],
+  "box-opening.mp4": [
+    1920,
+    1080
+  ],
+  "story-leon-motion.mp4": [
+    1080,
+    1920
+  ],
+  "story-spirited-motion.mp4": [
+    1080,
+    1920
+  ],
+  "box-opening.webp": [
+    1920,
+    1080
+  ],
+  "story-leon-motion.webp": [
+    1080,
+    1920
+  ],
+  "story-spirited-motion.webp": [
+    1080,
+    1920
+  ]
+}
