@@ -484,90 +484,66 @@ function App() {
     return () => observer.disconnect()
   }, [])
   useEffect(() => {
-    const frames = document.querySelectorAll('[data-video-snap]')
-    if (!frames.length) return
+    const videos = document.querySelectorAll('[data-video-snap] video')
+    if (!videos.length) return
 
-    let animationFrame
-    const stopAlignment = () => {
-      window.cancelAnimationFrame(animationFrame)
-      animationFrame = undefined
-    }
-
-    const scrollToCenter = (offset) => {
-      const start = window.scrollY
-      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        window.scrollTo({ top: start + offset, behavior: 'instant' })
-        return
-      }
-
-      const startedAt = performance.now()
-      const animate = (now) => {
-        const progress = Math.min(1, (now - startedAt) / 380)
-        const eased = progress * progress * (3 - 2 * progress)
-        window.scrollTo({ top: start + offset * eased, behavior: 'instant' })
-        animationFrame = progress < 1 ? window.requestAnimationFrame(animate) : undefined
-      }
-      animationFrame = window.requestAnimationFrame(animate)
-    }
-
+    let scrollTimer
+    let previousAttempt
     const alignNearbyVideo = () => {
-      if (animationFrame !== undefined) return
       const viewport = window.visualViewport
       const viewportHeight = viewport?.height ?? document.documentElement.clientHeight
       const viewportTop = viewport?.offsetTop ?? 0
       const center = viewportTop + viewportHeight / 2
-      let closestFrame
-      // A nearly visible video can still sit off-center after a wheel gesture.
-      let offset = Infinity
+      let closestVideo
+      let closestDistance = Infinity
 
-      for (const frame of frames) {
-        const { top, bottom, height } = frame.getBoundingClientRect()
-        const distance = (top + bottom) / 2 - center
+      for (const video of videos) {
+        const { top, bottom, height } = video.getBoundingClientRect()
+        if (!height) continue
+
+        const distance = Math.abs((top + bottom) / 2 - center)
         const visibleHeight = Math.min(bottom, viewportTop + viewportHeight) - Math.max(top, viewportTop)
         const nearlyVisible = visibleHeight >= Math.min(height, viewportHeight) * 0.9
         const reach = nearlyVisible ? viewportHeight * 0.2 : Math.min(96, viewportHeight * 0.12)
-        if (height > 0 && Math.abs(distance) <= Math.min(reach, Math.abs(offset))) {
-          closestFrame = frame
-          offset = distance
+        if (distance <= reach && distance < closestDistance) {
+          closestVideo = video
+          closestDistance = distance
         }
       }
 
-      if (closestFrame && Math.abs(offset) > 1) {
-        const root = document.scrollingElement
-        const destination = Math.max(0, Math.min(root.scrollHeight - root.clientHeight, window.scrollY + offset))
-        const adjustment = destination - window.scrollY
-        if (Math.abs(adjustment) > 1) scrollToCenter(adjustment)
+      if (!closestVideo || closestDistance <= 1) {
+        previousAttempt = undefined
+        return
       }
+
+      // Avoid retrying indefinitely when the page itself has hit a scroll limit.
+      if (previousAttempt?.video === closestVideo && previousAttempt.scrollY === window.scrollY) return
+      previousAttempt = { video: closestVideo, scrollY: window.scrollY }
+      closestVideo.scrollIntoView({
+        block: 'center',
+        inline: 'nearest',
+        behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
+      })
     }
 
-    let scrollTimer
     const waitForScrollStop = () => {
-      if (animationFrame !== undefined) return
       window.clearTimeout(scrollTimer)
-      scrollTimer = window.setTimeout(() => {
-        scrollTimer = undefined
-        alignNearbyVideo()
-      }, 180)
+      scrollTimer = window.setTimeout(alignNearbyVideo, 180)
     }
-    const interruptAlignment = (event) => {
-      const wasAligning = animationFrame !== undefined || scrollTimer !== undefined
-      window.clearTimeout(scrollTimer)
-      scrollTimer = undefined
-      if (event.type === 'wheel' && wasAligning) waitForScrollStop()
+    const resize = () => {
+      previousAttempt = undefined
+      waitForScrollStop()
     }
-    const interruptEvents = ['wheel', 'touchstart', 'pointerdown', 'keydown']
-    const frameSizes = new ResizeObserver(waitForScrollStop)
-    frames.forEach(frame => frameSizes.observe(frame))
-    document.addEventListener('scroll', waitForScrollStop, { passive: true })
-    window.visualViewport?.addEventListener('resize', waitForScrollStop)
-    interruptEvents.forEach(event => window.addEventListener(event, interruptAlignment, { passive: true }))
+
+    const videoSizes = new ResizeObserver(resize)
+    videos.forEach(video => videoSizes.observe(video))
+    window.addEventListener('scroll', waitForScrollStop, { passive: true })
+    window.visualViewport?.addEventListener('resize', resize)
     return () => {
-      frameSizes.disconnect()
-      document.removeEventListener('scroll', waitForScrollStop)
-      window.visualViewport?.removeEventListener('resize', waitForScrollStop)
-      interruptEvents.forEach(event => window.removeEventListener(event, interruptAlignment))
+      videoSizes.disconnect()
+      window.removeEventListener('scroll', waitForScrollStop)
+      window.visualViewport?.removeEventListener('resize', resize)
       window.clearTimeout(scrollTimer)
-      stopAlignment()
     }
   }, [])
   return (
