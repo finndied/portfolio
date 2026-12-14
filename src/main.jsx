@@ -544,17 +544,25 @@ function App() {
     const waitForScrollStop = () => {
       if (animationFrame !== undefined) return
       window.clearTimeout(scrollTimer)
-      scrollTimer = window.setTimeout(alignNearbyVideo, 150)
+      scrollTimer = window.setTimeout(() => {
+        scrollTimer = undefined
+        alignNearbyVideo()
+      }, 180)
     }
-    const interruptAlignment = () => {
+    const interruptAlignment = (event) => {
+      const wasAligning = animationFrame !== undefined || scrollTimer !== undefined
       window.clearTimeout(scrollTimer)
-      stopAlignment()
+      scrollTimer = undefined
+      if (event.type === 'wheel' && wasAligning) waitForScrollStop()
     }
     const interruptEvents = ['wheel', 'touchstart', 'pointerdown', 'keydown']
+    const frameSizes = new ResizeObserver(waitForScrollStop)
+    frames.forEach(frame => frameSizes.observe(frame))
     document.addEventListener('scroll', waitForScrollStop, { passive: true })
     window.visualViewport?.addEventListener('resize', waitForScrollStop)
     interruptEvents.forEach(event => window.addEventListener(event, interruptAlignment, { passive: true }))
     return () => {
+      frameSizes.disconnect()
       document.removeEventListener('scroll', waitForScrollStop)
       window.visualViewport?.removeEventListener('resize', waitForScrollStop)
       interruptEvents.forEach(event => window.removeEventListener(event, interruptAlignment))
