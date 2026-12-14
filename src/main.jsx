@@ -488,21 +488,14 @@ function App() {
     if (!videos.length) return
 
     let scrollTimer
-    let animation
-    const cancelAlignment = () => {
-      cancelAnimationFrame(animation)
-      animation = undefined
-    }
-
-    let previousAttempt
+    let alignedTarget
     const alignNearbyVideo = () => {
       const viewport = window.visualViewport
       const viewportHeight = viewport?.height ?? document.documentElement.clientHeight
       const viewportTop = viewport?.offsetTop ?? 0
       const center = viewportTop + viewportHeight / 2
-      let closestVideo
+      let closestTarget
       let closestDistance = Infinity
-      let closestOffset = 0
 
       for (const video of videos) {
         const group = video.closest('[data-video-snap-group]')
@@ -516,69 +509,44 @@ function App() {
         const nearlyVisible = visibleHeight >= Math.min(height, viewportHeight) * 0.9
         const reach = nearlyVisible ? viewportHeight * 0.2 : Math.min(96, viewportHeight * 0.12)
         if (distance <= reach && distance < closestDistance) {
-          closestVideo = target
+          closestTarget = target
           closestDistance = distance
-          closestOffset = offset
         }
       }
 
-      if (!closestVideo || closestDistance <= 1) {
-        previousAttempt = undefined
+      if (!closestTarget) {
+        alignedTarget = undefined
         return
       }
+      if (closestDistance <= 1 || closestTarget === alignedTarget) return
 
-      // Avoid retrying indefinitely when the page itself has hit a scroll limit.
-      if (previousAttempt?.video === closestVideo && previousAttempt.scrollY === window.scrollY) return
-      previousAttempt = { video: closestVideo, scrollY: window.scrollY }
-      const finish = () => closestVideo.scrollIntoView({ block: 'center', inline: 'nearest', behavior: 'instant' })
-      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        finish()
-        return
-      }
-
-      const start = window.scrollY
-      const startedAt = performance.now()
-      const animate = (now) => {
-        const progress = Math.min(1, (now - startedAt) / 580)
-        const eased = progress * progress * (3 - 2 * progress)
-        if (progress === 1) {
-          animation = undefined
-          finish()
-          return
-        }
-        window.scrollTo({ top: start + closestOffset * eased, behavior: 'instant' })
-        animation = requestAnimationFrame(animate)
-      }
-      animation = requestAnimationFrame(animate)
+      alignedTarget = closestTarget
+      closestTarget.scrollIntoView({
+        block: 'center',
+        inline: 'nearest',
+        behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
+      })
     }
 
     const waitForScrollStop = () => {
-      if (animation !== undefined) return
       window.clearTimeout(scrollTimer)
-      scrollTimer = window.setTimeout(alignNearbyVideo, 180)
+      scrollTimer = window.setTimeout(alignNearbyVideo, 230)
     }
-    const resize = () => {
-      cancelAlignment()
-      previousAttempt = undefined
-      waitForScrollStop()
-    }
-
     const inputs = ['wheel', 'touchstart', 'pointerdown', 'keydown']
     const interrupt = () => {
-      cancelAlignment()
+      alignedTarget = undefined
       waitForScrollStop()
     }
     inputs.forEach(type => window.addEventListener(type, interrupt, { passive: true }))
-    const videoSizes = new ResizeObserver(resize)
+    const videoSizes = new ResizeObserver(waitForScrollStop)
     videos.forEach(video => videoSizes.observe(video))
     window.addEventListener('scroll', waitForScrollStop, { passive: true })
-    window.visualViewport?.addEventListener('resize', resize)
+    window.visualViewport?.addEventListener('resize', waitForScrollStop)
     return () => {
-      cancelAlignment()
       inputs.forEach(type => window.removeEventListener(type, interrupt))
       videoSizes.disconnect()
       window.removeEventListener('scroll', waitForScrollStop)
-      window.visualViewport?.removeEventListener('resize', resize)
+      window.visualViewport?.removeEventListener('resize', waitForScrollStop)
       window.clearTimeout(scrollTimer)
     }
   }, [])
