@@ -28,6 +28,7 @@ export default defineConfig({
           .replace('<html lang="ru">', '<html lang="ru" data-project="' + project.slug + '">')
           .replaceAll('"./assets/', '"../assets/')
           .replace('href="./styles.css"', 'href="../styles.css"')
+          .replace('href="./icon.svg"', 'href="../icon.svg"')
         await writeFile(new URL('index.html', folder), page)
       }
     },
