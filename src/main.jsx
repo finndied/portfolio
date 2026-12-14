@@ -498,7 +498,9 @@ function App() {
       let closestDistance = Infinity
 
       for (const video of videos) {
-        const { top, bottom, height } = video.getBoundingClientRect()
+        const group = video.closest('[data-video-snap-group]')
+        const target = group && group.getBoundingClientRect().height <= viewportHeight ? group : video
+        const { top, bottom, height } = target.getBoundingClientRect()
         if (!height) continue
 
         const distance = Math.abs((top + bottom) / 2 - center)
@@ -506,7 +508,7 @@ function App() {
         const nearlyVisible = visibleHeight >= Math.min(height, viewportHeight) * 0.9
         const reach = nearlyVisible ? viewportHeight * 0.2 : Math.min(96, viewportHeight * 0.12)
         if (distance <= reach && distance < closestDistance) {
-          closestVideo = video
+          closestVideo = target
           closestDistance = distance
         }
       }

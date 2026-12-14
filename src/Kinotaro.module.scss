@@ -233,6 +233,8 @@
   align-items: center
 }
 
+.kt-stories[id] { scroll-margin-block: 0 }
+
 .kt-video-pair>div {
   width: calc((100% - 2.1vw) / 2)
 }

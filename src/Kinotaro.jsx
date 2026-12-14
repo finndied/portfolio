@@ -24,7 +24,7 @@ export default function Kinotaro() {
         <VisualSlider />
         <Media><Video file="IMG_5148.MP4" label="Prime Plaza" /></Media>
         <Copy title="сторис">Каждая сторис предлагает один фильм. После переворота карты зритель видит название, жанр и короткое описание, чтобы сразу понять, подходит ли ему рекомендация.</Copy>
-        <Media extra="kt-stories">{[['Kinotaro-Spirited-Away-Story-Frame29.mp4', 'Унесённые призраками'], ['Kinotaro-Leon-Story-Frame30.mp4', 'Леон'], ['Kinotaro-Saw-Story-Frame50.mp4', 'Пила']].map(([f, l]) => <div key={f} data-mobile-snap><Video file={f} label={l} /></div>)}</Media>
+        <Media extra="kt-stories" id="stories" videoGroup>{[['Kinotaro-Spirited-Away-Story-Frame29.mp4', 'Унесённые призраками'], ['Kinotaro-Leon-Story-Frame30.mp4', 'Леон'], ['Kinotaro-Saw-Story-Frame50.mp4', 'Пила']].map(([f, l]) => <div key={f} data-mobile-snap><Video file={f} label={l} /></div>)}</Media>
         <Copy title="постер и диджитал-баннеры">Постер знакомит с механикой «Кинотаро» в ленте: вытягиваешь карту и получаешь рекомендацию. В баннерах задача другая: привести к выбору. Поэтому в обоих форматах заголовок и кнопку «Вытянуть карту» вынес в отдельный блок, чтобы их было легко найти даже на узком рекламном месте.</Copy>
         <Media extra="kt-print-pair"><div data-mobile-snap><Image file="Frame 34.png" alt="Постер" /></div><div data-mobile-snap><Image file="Frame 37.png" alt="Вертикальный баннер" /></div></Media>
         <Media><Image file="Frame 36.png" alt="Широкий баннер" /></Media>
