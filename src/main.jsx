@@ -456,7 +456,7 @@ function Home() {
 
 const slug = fromDisk ? diskProject : window.location.pathname.replace(/^\/+|\/+$/g, '')
 const project = projects.find((entry) => entry.slug === slug)
-if (project) document.title = project.title + ' — Илья'
+if (project) document.title = project.title
 if (slug && !project) document.title = 'Страница не найдена — Илья'
 
 function App() {
@@ -513,22 +513,27 @@ function App() {
 
     const alignNearbyVideo = () => {
       if (animationFrame !== undefined) return
-      const viewportHeight = document.documentElement.clientHeight
+      const viewport = window.visualViewport
+      const viewportHeight = viewport?.height ?? document.documentElement.clientHeight
+      const center = (viewport?.offsetTop ?? 0) + viewportHeight / 2
       let closestFrame
       // Allow for a wheel step that ends just before or after the center.
-      let offset = Math.min(60, viewportHeight * 0.1)
+      let offset = Math.min(96, viewportHeight * 0.12)
 
       for (const frame of frames) {
         const { top, bottom, height } = frame.getBoundingClientRect()
-        const distance = (top + bottom - viewportHeight) / 2
-        if (height > 0 && height <= viewportHeight && Math.abs(distance) <= Math.abs(offset)) {
+        const distance = (top + bottom) / 2 - center
+        if (height > 0 && Math.abs(distance) <= Math.abs(offset)) {
           closestFrame = frame
           offset = distance
         }
       }
 
       if (closestFrame && closestFrame !== lastAlignedFrame && Math.abs(offset) > 1) {
-        scrollToCenter(offset)
+        const root = document.scrollingElement
+        const destination = Math.max(0, Math.min(root.scrollHeight - root.clientHeight, window.scrollY + offset))
+        const adjustment = destination - window.scrollY
+        if (Math.abs(adjustment) > 1) scrollToCenter(adjustment)
       }
       lastAlignedFrame = closestFrame
     }
@@ -538,15 +543,25 @@ function App() {
       window.clearTimeout(scrollTimer)
       scrollTimer = window.setTimeout(alignNearbyVideo, 150)
     }
-    const hasScrollEnd = 'onscrollend' in document
-    const scrollEvent = hasScrollEnd ? 'scrollend' : 'scroll'
-    const scrollHandler = hasScrollEnd ? alignNearbyVideo : waitForScrollStop
+    const finishScroll = () => {
+      window.clearTimeout(scrollTimer)
+      alignNearbyVideo()
+    }
+    const interruptAlignment = () => {
+      window.clearTimeout(scrollTimer)
+      lastAlignedFrame = undefined
+      stopAlignment()
+    }
     const interruptEvents = ['wheel', 'touchstart', 'pointerdown', 'keydown']
-    document.addEventListener(scrollEvent, scrollHandler, { passive: true })
-    interruptEvents.forEach(event => window.addEventListener(event, stopAlignment, { passive: true }))
+    document.addEventListener('scroll', waitForScrollStop, { passive: true })
+    document.addEventListener('scrollend', finishScroll, { passive: true })
+    window.visualViewport?.addEventListener('resize', waitForScrollStop)
+    interruptEvents.forEach(event => window.addEventListener(event, interruptAlignment, { passive: true }))
     return () => {
-      document.removeEventListener(scrollEvent, scrollHandler)
-      interruptEvents.forEach(event => window.removeEventListener(event, stopAlignment))
+      document.removeEventListener('scroll', waitForScrollStop)
+      document.removeEventListener('scrollend', finishScroll)
+      window.visualViewport?.removeEventListener('resize', waitForScrollStop)
+      interruptEvents.forEach(event => window.removeEventListener(event, interruptAlignment))
       window.clearTimeout(scrollTimer)
       stopAlignment()
     }
