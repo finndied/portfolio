@@ -126,18 +126,28 @@ const candy = {
   ],
 }
 
-const labelTitle = ['«Триаль» — пиво «Фирменное»','«Триаль» — пиво «Гаусс»','«Мельница» — хлеб «Деревенский»',
-  '«Мельница» — булочка с повидлом','«Крекеры» — хлебцы с луком','Van Classen — сливочное масло',
-  'Biotime — крем для кожи вокруг глаз','Van Classen — сметана 25%','Unipector — увлажняющий крем']
-const label = (n) => img('label-' + n, labelTitle[n - 1], labelTitle[n - 1], true)
+const label = (n, title) => img('labels-refresh-' + n, title, title, true)
 const labels = {
   slug: 'print-labels', title: 'Этикетки для печати', subtitle: 'Рабочие макеты для продуктов, напитков и косметики',
   meta: 'Полиграфия · Рабочие материалы типографии',
-  cover: img('label-3','Рабочий макет этикетки хлеба «Деревенский» с габаритными размерами', null, true),
+  cover: img('labels-refresh-5259', 'Van Classen: этикетка сливочного масла «Традиционное»', null, true),
   chapters: [
-    chapter('drinks','Напитки', null, row([label(1),label(2)],'pair')),
-    chapter('food','Продукты', null, row([label(4),label(5)],'pair'),row([label(6),label(8)],'pair')),
-    chapter('cosmetics','Косметика', null, row([label(7),label(9)],'pair')),
+    chapter('drinks', 'Напитки', null,
+      row([label(5258, 'Толмачёвская пивоварня · НСК → Петербург'),
+           label(5257, 'Толмачёвская пивоварня · НСК → Лагерборг')], 'pair'),
+      row([label(5249, 'Самый сок')], 'portrait')),
+    chapter('food', 'Продукты', null,
+      row([label(5256, 'Лавка · Рваная говядина'),
+           label(5255, 'Лавка · Гречка с куриным филе'),
+           label(5254, 'Лавка · Плов с говядиной')], 'triple'),
+      row([label(5253, 'Волков · Свиные сардельки'),
+           label(5252, 'Волков · Бедро су-вид'),
+           label(5251, 'Волков · Обыкновенные сардельки')], 'triple'),
+      row([label(5250, 'Печенье «Лихачёвское Нежное»'),
+           label(5246, 'Van Classen · Творог 9%')], 'pair')),
+    chapter('cosmetics', 'Косметика', null,
+      row([label(5248, 'Unipector · Этикетка косметического средства'),
+           label(5247, 'Biotime · Azelaic Smart Peel')], 'pair')),
   ],
 }
 
